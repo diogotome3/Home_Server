@@ -1,30 +1,30 @@
-# Step 0 — Instalar o Debian
+# Step 0 — Installing Debian
 
-## Objetivos
+## Goals
 
-- Substituir o Windows por um **Debian sem ambiente gráfico** (leve, só terminal).
-- Conseguir **aceder ao servidor por SSH** a partir do PC.
-- Confirmar que o **disco está saudável**.
-- Garantir que o servidor **continua a funcionar com a tampa fechada**.
+- Replace Windows with a **headless Debian** (lightweight, terminal only).
+- **Access the server over SSH** from the PC.
+- Confirm the **disk is healthy**.
+- Keep the server **running with the lid closed**.
 
-## O que foi feito
+## What was done
 
-### 1. Preparar a pen de instalação (no PC com Linux)
+### 1. Prepare the installation USB drive (on the Linux PC)
 
-Descarregar a imagem netinst do Debian e a lista de checksums:
+Download the Debian netinst image and the checksum list:
 
 ```bash
 wget -r -np -nd -A 'debian-*-amd64-netinst.iso' https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/
 wget https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/SHA512SUMS
 ```
 
-Verificar que a imagem não está corrompida (tem de dar `OK`):
+Check that the image is not corrupted (must print `OK`):
 
 ```bash
 sha512sum -c --ignore-missing SHA512SUMS
 ```
 
-Gravar a imagem na pen. `sdX` é o nome da pen, que se vê com `lsblk` (no meu caso, `sda`):
+Write the image to the USB drive. `sdX` is the drive's name, shown by `lsblk` (in my case, `sda`):
 
 ```bash
 sudo umount /dev/sdX* 2>/dev/null
@@ -33,59 +33,59 @@ sync
 lsblk
 ```
 
-> **Lição aprendida:** `sdX` tem de ser trocado pelo nome real da pen. Escrito à letra, o `dd` cria um ficheiro em `/dev` em vez de gravar na pen.
+> **Lesson learned:** `sdX` must be replaced with the real device name. Typed literally, `dd` creates a regular file in `/dev` instead of writing to the drive.
 
-### 2. Configurar a BIOS
+### 2. Configure the BIOS
 
-- Entrar na BIOS: manter o **F2** carregado e ligar o PC.
-- **SVM Mode** (virtualização): não aparece nesta BIOS. Verificar mais tarde no Debian com `lscpu | grep -i virtual`.
-- **Fast Boot:** `Disabled`, para a BIOS detetar a pen USB.
-- **Secure Boot Control:** `Disabled`, porque esta BIOS de 2012 rejeitava a assinatura do instalador do Debian ("Secure Boot Violation").
+- Enter the BIOS: hold **F2** while powering on.
+- **SVM Mode** (virtualization): not shown in this BIOS. Check later in Debian with `lscpu | grep -i virtual`.
+- **Fast Boot:** `Disabled`, so the BIOS detects the USB drive.
+- **Secure Boot Control:** `Disabled`, because this 2012 BIOS rejected the Debian installer's signature ("Secure Boot Violation").
 
-### 3. Instalar o Debian
+### 3. Install Debian
 
-| Passo | Escolha |
+| Step | Choice |
 | --- | --- |
-| Arranque | Pen ligada; em **Save & Exit**, arrancar pela pen |
+| Boot | USB drive plugged in; boot from it via **Save & Exit** |
 | Locale | `en_US.UTF-8` |
-| Rede | Wireless (ainda sem cabo), segurança **WPA/WPA2 PSK**, IP por DHCP |
-| Hostname / domínio | `HomeLab` / domínio em branco |
-| Password de root | Em branco, para o utilizador ficar com `sudo` |
-| Partições | Guided — use entire disk and set up LVM, **All files in one partition** |
-| Mirror | `deb.debian.org`, proxy em branco |
-| Software selection | Só **SSH server** e **standard system utilities** (sem ambiente gráfico) |
-| GRUB | Instalado no disco principal (`/dev/sda`) |
-| Fim | Tirar a pen quando o instalador pedir e reiniciar |
+| Network | Wireless (no cable yet), **WPA/WPA2 PSK**, IP via DHCP |
+| Hostname / domain | `HomeLab` / domain left empty |
+| Root password | Left empty, so the user gets `sudo` |
+| Partitioning | Guided — use entire disk and set up LVM, **All files in one partition** |
+| Mirror | `deb.debian.org`, no proxy |
+| Software selection | Only **SSH server** and **standard system utilities** (no desktop) |
+| GRUB | Installed on the main disk (`/dev/sda`) |
+| End | Remove the USB drive when asked and reboot |
 
-### 4. Ver o IP do servidor
+### 4. Find the server's IP
 
 ```bash
 ip -brief address
 ```
 
-O IP do servidor aparece na linha da interface Wi-Fi (o nome começa por `wl`). Por Wi-Fi e DHCP, o IP pode mudar depois de um reinício (aconteceu logo no primeiro), por isso é preciso confirmá-lo depois de cada arranque. O IP fixo será configurado no Step 2, já com o cabo.
+The server's IP is on the Wi-Fi interface line (its name starts with `wl`). Over Wi-Fi with DHCP, the IP can change after a reboot (it happened right after the first one), so it must be checked after each boot. A fixed IP will be set up in Step 2, with the cable.
 
-### 5. Verificar a saúde do disco
+### 5. Check the disk's health
 
-O portátil é antigo, por isso confirmei o estado do HDD com o `smartmontools`:
+The laptop is old, so I checked the HDD with `smartmontools`:
 
 ```bash
 sudo smartctl -H /dev/sda
 sudo smartctl -A /dev/sda | grep -Ei 'reallocated|pending|uncorrectable|power_on'
 ```
 
-**Resultado:** `PASSED`, com 0 setores realocados, pendentes ou irrecuperáveis, e cerca de 4082 horas de uso.
+**Result:** `PASSED`, with 0 reallocated, pending or uncorrectable sectors, and about 4,082 power-on hours.
 
-Teste completo à superfície do disco (cerca de 1–2 horas):
+Full surface test (about 1–2 hours):
 
 ```bash
-sudo smartctl -t long /dev/sda       # iniciar o teste
-sudo smartctl -l selftest /dev/sda   # ver o resultado
+sudo smartctl -t long /dev/sda       # start the test
+sudo smartctl -l selftest /dev/sda   # see the result
 ```
 
-O serviço `smartd` ficou ativo e vigia o disco em segundo plano. Os avisos no Discord serão configurados mais tarde, na fase de monitorização.
+The `smartd` service is enabled and monitors the disk in the background. Discord alerts will be set up later, in the monitoring step.
 
-### 6. Não suspender ao fechar a tampa
+### 6. Don't suspend when the lid closes
 
 ```bash
 sudo mkdir -p /etc/systemd/logind.conf.d
@@ -93,42 +93,42 @@ printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\nHa
 sudo systemctl restart systemd-logind
 ```
 
-Com a tampa fechada, o ecrã desliga-se mas o servidor continua a correr.
+With the lid closed, the screen turns off but the server keeps running.
 
-### 7. Aceder por SSH
+### 7. SSH access
 
 ```bash
-ssh <utilizador>@<ip-do-servidor>
+ssh <user>@<server-ip>
 ```
 
-Dar permissão ao utilizador para ler os logs do sistema sem `sudo` (aplica-se depois de sair e voltar a entrar):
+Let the user read system logs without `sudo` (takes effect after logging out and back in):
 
 ```bash
 sudo usermod -aG systemd-journal,adm $USER
 ```
 
-Testes à ligação:
+Connection tests:
 
 ```bash
-hostname              # deve mostrar HomeLab
-uptime                # tempo ligado e carga do CPU
-ip -brief address     # IP e interface Wi-Fi
-free -h               # RAM usada e livre
-df -h /               # espaço em disco
-systemctl status ssh  # deve estar "active (running)"
-journalctl -u ssh -n 20   # últimos logins por SSH
+hostname              # should show HomeLab
+uptime                # uptime and CPU load
+ip -brief address     # IP and Wi-Fi interface
+free -h               # used and free RAM
+df -h /               # disk space
+systemctl status ssh  # should be "active (running)"
+journalctl -u ssh -n 20   # latest SSH logins
 ```
 
-### 8. Desligar o servidor em segurança
+### 8. Shut down safely
 
-O portátil não tem bateria, por isso tirar o carregador é um corte de energia. Antes de o mudar de sítio:
+The laptop has no battery, so unplugging the charger is a power cut. Before moving it:
 
 ```bash
 sudo poweroff
 ```
 
-Só depois de o ecrã e as luzes se apagarem é que se desliga o carregador.
+Unplug the charger only after the screen and lights are off.
 
-## Próximo passo
+## Next step
 
-**Step 1:** segurança base (login por chave SSH, desligar o login por password, firewall `ufw` e atualizações automáticas).
+**Step 1:** basic security (SSH key login, disable password login, `ufw` firewall and automatic updates).

@@ -1,70 +1,71 @@
 # HomeServer
 
-Home lab montado num portátil antigo para ganhar experiência prática em **redes**, **administração de sistemas Linux**, **cibersegurança** e **desenvolvimento**. Tudo o que é feito fica documentado neste repositório, passo a passo.
+A home lab built on an old laptop to gain hands-on experience in **networking**, **Linux system administration**, **cybersecurity** and **development**. Everything is documented step by step in this repository.
 
-## Objetivos do projeto
+## Project goals
 
-- Administrar um servidor Linux sem ambiente gráfico, só por SSH.
-- Correr serviços de rede reais em casa: DNS, VPN, partilha de ficheiros, monitorização e backups.
-- Aplicar boas práticas de segurança (hardening, firewall, logs, deteção de intrusões).
-- Usar Docker e infraestrutura como código, para que o servidor possa ser reconstruído a qualquer momento.
-- Alojar e fazer o deploy de projetos próprios.
+- Run a headless Linux server, managed only over SSH.
+- Host real network services at home: DNS, VPN, file sharing, monitoring and backups.
+- Apply security best practices (hardening, firewall, logging, intrusion detection).
+- Use Docker and infrastructure as code, so the server can be rebuilt at any time.
+- Host and deploy my own projects.
 
 ## Hardware
 
-| Componente | Detalhe |
+| Component | Details |
 | --- | --- |
-| Máquina | ASUS F550DP (família X550DP), 2014 |
-| CPU | AMD A6-5350M, 2 núcleos, AMD-V |
-| RAM | 4 GB DDR3 (cerca de 3,2 GB utilizáveis) |
-| Disco | HDD HGST de 500 GB a 5400 rpm (SMART: `PASSED`) |
-| Rede | Gigabit Ethernet + adaptador USB-Ethernet da ASUS + Wi-Fi Atheros |
-| Bateria | Retirada |
-| Sistema | Debian 13 (trixie), sem ambiente gráfico |
+| Machine | ASUS F550DP (X550DP family), 2014 |
+| CPU | AMD A6-5350M, 2 cores, AMD-V |
+| RAM | 4 GB DDR3 (about 3.2 GB usable) |
+| Disk | 500 GB HGST HDD, 5400 rpm (SMART: `PASSED`) |
+| Network | Gigabit Ethernet + ASUS USB-Ethernet adapter + Atheros Wi-Fi |
+| Battery | Removed |
+| OS | Debian 13 (trixie), headless |
 | Hostname | `HomeLab` |
 
-## Rede
+## Network
 
-- Router da NOS, rede local privada.
-- Servidor na sala, ao lado do router. Acesso por SSH a partir do PC com Linux.
-- Por agora ligado por Wi-Fi; a passagem para cabo e o IP fixo fazem-se no Step 2.
+- ISP router (NOS), private local network.
+- The server sits next to the router; accessed over SSH from a Linux PC.
+- Currently on Wi-Fi; moving to Ethernet and a fixed IP happens in Step 2.
 
-## Princípios
+## Principles
 
-- **O servidor é descartável:** a configuração vive em Git e os dados vivem em `/srv`, com backup. Reinstalar é rotina, não um desastre.
-- **Nada exposto à internet** além da VPN.
-- **Segredos nunca entram no Git** (passwords, chaves, tokens e webhooks ficam em ficheiros `.env` ignorados).
-- **Documentar cada passo:** o que foi feito, porquê e o que correu mal.
+- **The server is disposable:** configuration lives in Git and data lives in `/srv`, with backups. Reinstalling is routine, not a disaster.
+- **Nothing exposed to the internet** except the VPN.
+- **Secrets never go into Git** (passwords, keys, tokens and webhooks stay in ignored `.env` files).
+- **Document every step:** what was done, why, and what went wrong.
 
-## Fases
+## Steps
 
-| Step | Tema | Estado |
+| Step | Topic | Status |
 | --- | --- | --- |
-| [Step 0](Step0/README.md) | Instalar o Debian, SSH, saúde do disco | Concluído |
-| Step 1 | Segurança base: chaves SSH, `ufw`, atualizações automáticas | Por fazer |
-| Step 2 | Rede: passar para cabo, IP fixo, router da NOS, CGNAT | Por fazer |
-| Step 3 | Docker e infraestrutura como código | Por fazer |
-| Step 4 | AdGuard Home (DNS e bloqueio de anúncios) | Por fazer |
-| Step 5 | VPN (WireGuard ou Tailscale) | Por fazer |
-| Step 6 | Monitorização e alertas no Discord | Por fazer |
-| Step 7 | Partilha de ficheiros (Samba) e backups (restic) | Por fazer |
-| Step 8 | Caddy (HTTPS interno), Gitea e deploy de uma app | Por fazer |
-| Step 9 | Segurança avançada e lab de router | Por fazer |
+| [Step 0](Step0/README.md) | Install Debian, SSH, disk health | Done |
+| [Step 1](Step1/README.md) | Basic security: SSH keys, `ufw`, automatic updates | Done |
+| Step 2 | Networking: move to Ethernet, fixed IP, ISP router, CGNAT | To do |
+| Step 3 | Docker and infrastructure as code | To do |
+| Step 4 | AdGuard Home (DNS and ad blocking) | To do |
+| Step 5 | VPN (WireGuard or Tailscale) | To do |
+| Step 6 | Monitoring and Discord alerts | To do |
+| Step 7 | File sharing (Samba) and backups (restic) | To do |
+| Step 8 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
+| Step 9 | Advanced security and router lab | To do |
 
-## Upgrades planeados
+## Planned upgrades
 
-- **SSD SATA de 2,5":** sistema e serviços muito mais rápidos.
-- **RAM:** 8 GB (oficial) ou 16 GB (2 × 8 GB DDR3L, a testar), para passar para o Proxmox com máquinas virtuais.
-- **Caddy na baia do DVD:** o HDD atual passa a disco de dados e backups.
-- **Mais tarde:** UPS, switch gerível com VLANs, mini-PC com OPNsense, lab de Active Directory.
+- **2.5" SATA SSD:** a much faster system and services.
+- **RAM:** 8 GB (official) or 16 GB (2 × 8 GB DDR3L, to be tested), to move to Proxmox with virtual machines.
+- **Optical bay caddy:** the current HDD becomes a data and backup disk.
+- **Later:** UPS, managed switch with VLANs, mini PC running OPNsense, Active Directory lab.
 
-## Estrutura do repositório
+## Repository structure
 
 ```
 HomeServer/
-├── README.md        ← este ficheiro
-├── Step0/           ← instalação do Debian
+├── README.md        ← this file
+├── Step0/           ← Debian installation
 │   └── README.md
-├── Step1/           ← (a criar)
+├── Step1/           ← basic security
+│   └── README.md
 └── ...
 ```

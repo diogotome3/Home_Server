@@ -1,3 +1,8 @@
 # Notas pessoais (em qualquer pasta)
 notas
 notas.*
+
+# Segredos (em qualquer pasta)
+.env
+.env.*
+!.env.example

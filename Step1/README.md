@@ -115,6 +115,41 @@ sudo ss -tulpn
 
 A port is reachable from another machine only if **both** agree. The firewall rules don't change the `ss` output.
 
+### 7. Close the physical console session
+
+The server does not need anyone logged in to work: services start at boot on their own. A login left open on the physical console (`tty1`) gives anyone with physical access a shell as the user, with no password.
+
+Check open sessions with `w` (or `uptime` for just the count):
+
+- `tty1`, `tty2`… are logins on the **physical console**.
+- `pts/0`, `pts/1`… are **SSH** sessions (the `FROM` column shows the IP).
+
+Close a leftover console session (works from SSH):
+
+```bash
+sudo pkill -KILL -t tty1
+```
+
+The console goes back to the `login:` prompt. Run `w` again to confirm only the SSH session remains.
+
+**Auto-logout on the console only**, so it doesn't happen again:
+
+```bash
+sudo tee /etc/profile.d/tty-timeout.sh > /dev/null <<'EOF'
+# Automatic logout after 10 min of inactivity, physical console only
+case "$(tty)" in
+  /dev/tty[0-9]*) TMOUT=600; readonly TMOUT; export TMOUT ;;
+esac
+EOF
+```
+
+- Files in `/etc/profile.d/` are read at **login**, so this applies from the next console login onwards (not to sessions already open).
+- `TMOUT` — bash closes the shell after this many seconds of inactivity at the prompt.
+- `readonly` — the user can't turn it off in that session.
+- SSH sessions use `/dev/pts/N`, which doesn't match the pattern, so they have no timeout.
+
+> **Note:** the load average shown by `uptime`/`w` (e.g. `0.07, 0.09, 0.05`) is the average number of processes running or waiting for the CPU (or disk) over the last 1, 5 and 15 minutes. Compare it with the number of cores (`nproc`): below it means spare capacity, above it means processes are queuing.
+
 ## Next step
 
 **Step 2:** networking — move from Wi-Fi to the Ethernet cable, set a fixed IP, investigate the ISP router and check for CGNAT.

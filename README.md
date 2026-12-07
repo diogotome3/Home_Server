@@ -18,7 +18,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | CPU | AMD A6-5350M, 2 cores, AMD-V |
 | RAM | 4 GB DDR3 (about 3.2 GB usable) |
 | Disk | 500 GB HGST HDD, 5400 rpm (SMART: `PASSED`) |
-| Network | Gigabit Ethernet + ASUS USB-Ethernet adapter + Atheros Wi-Fi |
+| Network | Gigabit Ethernet + USB 3.0 Gigabit adapter (ASIX AX88179) + Atheros Wi-Fi |
 | Battery | Removed |
 | OS | Debian 13 (trixie), headless |
 | Hostname | `HomeLab` |
@@ -27,7 +27,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 
 - ISP router (NOS), private local network.
 - The server sits next to the router; accessed over SSH from a Linux PC.
-- Currently on Wi-Fi; moving to Ethernet and a fixed IP happens in Step 2.
+- Connected by Ethernet with a fixed IP; Wi-Fi disabled.
 
 ## Principles
 
@@ -42,7 +42,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | --- | --- | --- |
 | [Step 0](Step0/README.md) | Install Debian, SSH, disk health | Done |
 | [Step 1](Step1/README.md) | Basic security: SSH keys, `ufw`, automatic updates | Done |
-| Step 2 | Networking: move to Ethernet, fixed IP, ISP router, CGNAT | To do |
+| [Step 2](Step2/README.md) | Networking: move to Ethernet, fixed IP, ISP router, CGNAT | Done |
 | Step 3 | Docker and infrastructure as code | To do |
 | Step 4 | AdGuard Home (DNS and ad blocking) | To do |
 | Step 5 | VPN (WireGuard or Tailscale) | To do |
@@ -66,6 +66,8 @@ HomeServer/
 ├── Step0/           ← Debian installation
 │   └── README.md
 ├── Step1/           ← basic security
+│   └── README.md
+├── Step2/           ← networking
 │   └── README.md
 └── ...
 ```

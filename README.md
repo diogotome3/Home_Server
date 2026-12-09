@@ -43,7 +43,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | [Step 0](Step0/README.md) | Install Debian, SSH, disk health | Done |
 | [Step 1](Step1/README.md) | Basic security: SSH keys, `ufw`, automatic updates | Done |
 | [Step 2](Step2/README.md) | Networking: move to Ethernet, fixed IP, ISP router, CGNAT | Done |
-| Step 3 | Docker and infrastructure as code | To do |
+| [Step 3](Step3/README.md) | Docker and infrastructure as code | Done |
 | Step 4 | AdGuard Home (DNS and ad blocking) | To do |
 | Step 5 | VPN (WireGuard or Tailscale) | To do |
 | Step 6 | Monitoring and Discord alerts | To do |
@@ -69,5 +69,8 @@ HomeServer/
 │   └── README.md
 ├── Step2/           ← networking
 │   └── README.md
+├── Step3/           ← Docker and repository workflow
+│   └── README.md
+├── services/        ← service configuration (compose files, from Step 4)
 └── ...
 ```

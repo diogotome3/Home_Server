@@ -44,7 +44,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | [Step 1](Step1/README.md) | Basic security: SSH keys, `ufw`, automatic updates | Done |
 | [Step 2](Step2/README.md) | Networking: move to Ethernet, fixed IP, ISP router, CGNAT | Done |
 | [Step 3](Step3/README.md) | Docker and infrastructure as code | Done |
-| Step 4 | AdGuard Home (DNS and ad blocking) | To do |
+| [Step 4](Step4/README.md) | AdGuard Home (DNS and ad blocking) | Done |
 | Step 5 | VPN (WireGuard or Tailscale) | To do |
 | Step 6 | Monitoring and Discord alerts | To do |
 | Step 7 | File sharing (Samba) and backups (restic) | To do |
@@ -71,6 +71,9 @@ HomeServer/
 │   └── README.md
 ├── Step3/           ← Docker and repository workflow
 │   └── README.md
-├── services/        ← service configuration (compose files, from Step 4)
+├── Step4/           ← AdGuard Home
+│   └── README.md
+├── services/        ← service configuration
+│   └── adguard/     ← compose.yml, .env.example, README.md
 └── ...
 ```

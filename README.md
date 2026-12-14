@@ -28,6 +28,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 - ISP router (NOS), private local network.
 - The server sits next to the router; accessed over SSH from a Linux PC.
 - Connected by Ethernet with a fixed IP; Wi-Fi disabled.
+- Remote access only through a WireGuard VPN (one UDP port forwarded on the router, DuckDNS for the dynamic public IP).
 
 ## Principles
 
@@ -45,7 +46,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | [Step 2](Step2/README.md) | Networking: move to Ethernet, fixed IP, ISP router, CGNAT | Done |
 | [Step 3](Step3/README.md) | Docker and infrastructure as code | Done |
 | [Step 4](Step4/README.md) | AdGuard Home (DNS and ad blocking) | Done |
-| Step 5 | VPN (WireGuard or Tailscale) | To do |
+| [Step 5](Step5/README.md) | WireGuard VPN, DuckDNS, split and full tunnel | Done |
 | Step 6 | Monitoring and Discord alerts | To do |
 | Step 7 | File sharing (Samba) and backups (restic) | To do |
 | Step 8 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
@@ -72,6 +73,8 @@ HomeServer/
 ├── Step3/           ← Docker and repository workflow
 │   └── README.md
 ├── Step4/           ← AdGuard Home
+│   └── README.md
+├── Step5/           ← WireGuard VPN
 │   └── README.md
 ├── services/        ← service configuration
 │   └── adguard/     ← compose.yml, .env.example, README.md

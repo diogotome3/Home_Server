@@ -6,3 +6,5 @@ notas.*
 .env
 .env.*
 !.env.example
+
+*.local.drawio

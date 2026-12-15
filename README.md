@@ -25,6 +25,8 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 
 ## Network
 
+![Homelab network overview](docs/diagrams/homelab-network.svg)
+
 - ISP router (NOS), private local network.
 - The server sits next to the router; accessed over SSH from a Linux PC.
 - Connected by Ethernet with a fixed IP; Wi-Fi disabled.
@@ -77,6 +79,7 @@ HomeServer/
 ├── Step5/           ← WireGuard VPN
 │   └── README.md
 ├── docs/
+│   ├── diagrams/    ← network diagrams (draw.io and SVG)
 │   └── postmortems/ ← incident write-ups (TEMPLATE.md + one file per incident)
 ├── services/        ← service configuration
 │   └── adguard/     ← compose.yml, .env.example, README.md

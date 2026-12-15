@@ -76,6 +76,8 @@ HomeServer/
 │   └── README.md
 ├── Step5/           ← WireGuard VPN
 │   └── README.md
+├── docs/
+│   └── postmortems/ ← incident write-ups (TEMPLATE.md + one file per incident)
 ├── services/        ← service configuration
 │   └── adguard/     ← compose.yml, .env.example, README.md
 └── ...

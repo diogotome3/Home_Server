@@ -36,7 +36,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 
 - **The server is disposable:** configuration lives in Git and data lives in `/srv`, with backups. Reinstalling is routine, not a disaster.
 - **Nothing exposed to the internet** except the VPN.
-- **Secrets never go into Git** (passwords, keys, tokens and webhooks stay in ignored `.env` files).
+- **Secrets never go into Git** (passwords, keys, tokens and webhooks stay in ignored `.env` files or in root-only files on the server).
 - **Document every step:** what was done, why, and what went wrong.
 
 ## Steps
@@ -49,7 +49,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | [Step 3](Step3/README.md) | Docker and infrastructure as code | Done |
 | [Step 4](Step4/README.md) | AdGuard Home (DNS and ad blocking) | Done |
 | [Step 5](Step5/README.md) | WireGuard VPN, DuckDNS, split and full tunnel | Done |
-| Step 6 | Monitoring and Discord alerts | To do |
+| [Step 6](Step6/README.md) | Monitoring: Uptime Kuma, Zabbix, SMART, Discord alerts, weekly audit | Done |
 | Step 7 | File sharing (Samba) and backups (restic) | To do |
 | Step 8 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
 | Step 9 | Advanced security and router lab | To do |
@@ -78,10 +78,16 @@ HomeServer/
 │   └── README.md
 ├── Step5/           ← WireGuard VPN
 │   └── README.md
+├── Step6/           ← monitoring and alerts
+│   └── README.md
 ├── docs/
 │   ├── diagrams/    ← network diagrams (draw.io and SVG)
 │   └── postmortems/ ← incident write-ups (TEMPLATE.md + one file per incident)
 ├── services/        ← service configuration
-│   └── adguard/     ← compose.yml, .env.example, README.md
+│   ├── adguard/     ← compose.yml, .env.example, README.md
+│   ├── uptime-kuma/ ← compose.yml, .env.example, README.md
+│   └── zabbix/      ← compose.yml, .env.example, README.md
+├── scripts/
+│   └── audit.sh     ← weekly security audit (Discord report)
 └── ...
 ```

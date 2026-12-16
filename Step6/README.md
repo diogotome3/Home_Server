@@ -224,4 +224,4 @@ Cleanup: `sudo rm /tmp/zbx-*.pcap` and `sudo docker rmi alpine`. The `.pcap` fil
 
 ## Next step
 
-**Step 7:** file sharing (Samba) and backups (restic, 3-2-1 rule).
+**Step 7:** password manager (Bitwarden) with 2FA, and moving every homelab secret into it.

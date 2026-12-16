@@ -50,9 +50,11 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | [Step 4](Step4/README.md) | AdGuard Home (DNS and ad blocking) | Done |
 | [Step 5](Step5/README.md) | WireGuard VPN, DuckDNS, split and full tunnel | Done |
 | [Step 6](Step6/README.md) | Monitoring: Uptime Kuma, Zabbix, SMART, Discord alerts, weekly audit | Done |
-| Step 7 | File sharing (Samba) and backups (restic) | To do |
-| Step 8 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
-| Step 9 | Advanced security and router lab | To do |
+| Step 7 | Password manager (Bitwarden) with 2FA | To do |
+| Step 8 | File sharing (Samba) and backups (restic) | To do |
+| Step 9 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
+| Step 10 | Vaultwarden (self-hosted password manager) | To do |
+| Step 11 | Advanced security and router lab | To do |
 
 ## Planned upgrades
 

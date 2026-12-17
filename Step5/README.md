@@ -13,7 +13,7 @@
 | Item | Value |
 | --- | --- |
 | VPN software | WireGuard (manual setup, `wg-quick`) |
-| VPN subnet | `10.8.0.0/24` (server `10.8.0.1`, phone `10.8.0.2`) |
+| VPN subnet | `10.8.0.0/24` (server `10.8.0.1`, phone `10.8.0.2`, Linux PC `10.8.0.3`) |
 | Port | `51820/udp`, the only port forwarded on the router |
 | Endpoint | `<your-ddns-name>.duckdns.org` (DuckDNS, updated by the server) |
 | VPN interface on the server | `wg0` |
@@ -212,7 +212,14 @@ Always test with **mobile data** (Wi-Fi off). At home on Wi-Fi the server is rea
 
 ## Adding more devices
 
-Each device gets **its own keys** and **its own VPN IP** (`10.8.0.3`, `10.8.0.4`, …). I keep a list of the IPs in my notes so none is repeated.
+Each device gets **its own keys** and **its own VPN IP**. I keep a list of the IPs in my notes so none is repeated.
+
+| VPN IP | Device |
+| --- | --- |
+| `10.8.0.1` | Server (`wg0`) |
+| `10.8.0.2` | Phone |
+| `10.8.0.3` | Linux PC |
+| `10.8.0.4` – `.254` | Free |
 
 ### Linux PC (NetworkManager)
 
@@ -261,13 +268,31 @@ AllowedIPs = <lan-subnet>, 10.8.0.0/24
 PersistentKeepalive = 25
 ```
 
-Import it, connect and clean up:
+Import it and turn off autoconnect:
 
 ```bash
 sudo nmcli connection import type wireguard file homelab.conf
+sudo nmcli connection modify homelab connection.autoconnect no
+nmcli connection down homelab
+```
+
+Without `autoconnect no`, NetworkManager brings the tunnel up by itself, also at home. There `<lan-subnet>` is already the local network, and routing it through the tunnel can cut access to the server.
+
+Test from outside: at home the PC is already on the LAN, so connect it to the **phone's hotspot** (mobile data, phone Wi-Fi off):
+
+```bash
 nmcli connection up homelab          # connect (only when away from home)
+ping 10.8.0.1                        # the server through the VPN
+ssh homelab                          # SSH through the VPN
 nmcli connection down homelab        # disconnect
-rm homelab.conf pc.key pc.pub        # the key is now stored by NetworkManager
+```
+
+On the server, `sudo wg show` lists a recent *latest handshake* for the PC peer.
+
+Clean up (the key is now stored by NetworkManager):
+
+```bash
+rm homelab.conf pc.key pc.pub
 ```
 
 ### Another phone

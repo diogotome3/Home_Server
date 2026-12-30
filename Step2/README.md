@@ -126,7 +126,7 @@ sudo ethtool enx<mac-address> | grep -A4 'Supported link modes'
 
 - Chip: **ASIX AX88179**, a **USB 3.0 Gigabit** adapter (best used on a blue USB 3.0 port).
 - `ethtool` showed `Speed: 10Mb/s`, but that is only because **no cable was connected**: with no link, no speed is negotiated. The real maximum is the last entry under "Supported link modes" (`1000baseT/Full`).
-- It has no configuration, so it gets no IP and doesn't interfere with `enp5s0`. It will be the second network port for the router lab in Step 11.
+- It has no configuration, so it gets no IP and doesn't interfere with `enp5s0`. It will be the second network port for the router lab in Step 12.
 
 ## Next step
 

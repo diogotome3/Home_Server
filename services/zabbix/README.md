@@ -123,7 +123,7 @@ Updates: minor 8.0.x releases come with `docker compose pull && docker compose u
 
 ## Backup
 
-Don't copy `/srv/zabbix/db` while PostgreSQL is running. Use a dump (part of the Step 8 backup script):
+Don't copy `/srv/zabbix/db` while PostgreSQL is running. Use a dump (part of the Step 9 backup script):
 
 ```bash
 docker exec zabbix-db pg_dump -U zabbix zabbix > zabbix.sql

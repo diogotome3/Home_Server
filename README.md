@@ -8,6 +8,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 - Host real network services at home: DNS, VPN, file sharing, monitoring and backups.
 - Apply security best practices (hardening, firewall, logging, intrusion detection).
 - Use Docker and infrastructure as code, so the server can be rebuilt at any time.
+- Automate the home locally (no cloud) with Home Assistant.
 - Host and deploy my own projects.
 
 ## Hardware
@@ -36,7 +37,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 
 - **The server is disposable:** configuration lives in Git and data lives in `/srv`, with backups. Reinstalling is routine, not a disaster.
 - **Nothing exposed to the internet** except the VPN.
-- **Secrets never go into Git** (passwords, keys, tokens and webhooks stay in ignored `.env` files or in root-only files on the server).
+- **Secrets never go into Git** (passwords, keys, tokens and webhooks stay in ignored `.env` files or in root-only files on the server, with a copy in an encrypted password manager).
 - **Document every step:** what was done, why, and what went wrong.
 
 ## Steps
@@ -50,11 +51,12 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | [Step 4](Step4/README.md) | AdGuard Home (DNS and ad blocking) | Done |
 | [Step 5](Step5/README.md) | WireGuard VPN, DuckDNS, split and full tunnel | Done |
 | [Step 6](Step6/README.md) | Monitoring: Uptime Kuma, Zabbix, SMART, Discord alerts, weekly audit | Done |
-| Step 7 | Password manager (Bitwarden) with 2FA | To do |
-| Step 8 | File sharing (Samba) and backups (restic) | To do |
-| Step 9 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
-| Step 10 | Vaultwarden (self-hosted password manager) | To do |
-| Step 11 | Advanced security and router lab | To do |
+| [Step 7](Step7/README.md) | Password manager (Bitwarden) with 2FA | Done |
+| Step 8 | Home Assistant and automations (lamp, smart plugs, NFC tags) | To do |
+| Step 9 | File sharing (Samba) and backups (restic) | To do |
+| Step 10 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
+| Step 11 | Vaultwarden (self-hosted password manager) | To do |
+| Step 12 | Advanced security and router lab | To do |
 
 ## Planned upgrades
 
@@ -81,6 +83,8 @@ HomeServer/
 ├── Step5/           ← WireGuard VPN
 │   └── README.md
 ├── Step6/           ← monitoring and alerts
+│   └── README.md
+├── Step7/           ← password manager
 │   └── README.md
 ├── docs/
 │   ├── diagrams/    ← network diagrams (draw.io and SVG)

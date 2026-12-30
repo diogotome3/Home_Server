@@ -63,7 +63,7 @@ Docker writes its own firewall rules, so a published port is reachable even if `
 Rules for every service from now on:
 
 - Publish only what really needs direct access, and **always on the LAN IPv4 address**: `"${SERVER_IP}:53:53/udp"`, never `"53:53/udp"`.
-- Services behind the reverse proxy (Step 9) won't publish ports at all.
+- Services behind the reverse proxy (Step 10) won't publish ports at all.
 - Always check with `sudo ss -tulpn`: container ports must not show `0.0.0.0` or `[::]`.
 
 Right now, `ss -tulpn` shows only `sshd` on port 22. The Docker daemon doesn't open network ports: it uses a local socket (`/var/run/docker.sock`).

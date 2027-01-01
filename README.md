@@ -52,7 +52,7 @@ A home lab built on an old laptop to gain hands-on experience in **networking**,
 | [Step 5](Step5/README.md) | WireGuard VPN, DuckDNS, split and full tunnel | Done |
 | [Step 6](Step6/README.md) | Monitoring: Uptime Kuma, Zabbix, SMART, Discord alerts, weekly audit | Done |
 | [Step 7](Step7/README.md) | Password manager (Bitwarden) with 2FA | Done |
-| Step 8 | Home Assistant and automations (lamp, smart plugs, NFC tags) | To do |
+| [Step 8](Step8/README.md) | Home Assistant and automations (lamp, smart plugs, NFC tags) | In progress |
 | Step 9 | File sharing (Samba) and backups (restic) | To do |
 | Step 10 | Caddy (internal HTTPS), Gitea and deploying an app | To do |
 | Step 11 | Vaultwarden (self-hosted password manager) | To do |
@@ -86,11 +86,15 @@ HomeServer/
 │   └── README.md
 ├── Step7/           ← password manager
 │   └── README.md
+├── Step8/           ← Home Assistant
+│   ├── README.md    ← installation and list of automations
+│   └── sunrise.md   ← one file per automation
 ├── docs/
 │   ├── diagrams/    ← network diagrams (draw.io and SVG)
 │   └── postmortems/ ← incident write-ups (TEMPLATE.md + one file per incident)
 ├── services/        ← service configuration
 │   ├── adguard/     ← compose.yml, .env.example, README.md
+│   ├── homeassistant/ ← compose.yml, govee_scene.py, README.md
 │   ├── uptime-kuma/ ← compose.yml, .env.example, README.md
 │   └── zabbix/      ← compose.yml, .env.example, README.md
 ├── scripts/

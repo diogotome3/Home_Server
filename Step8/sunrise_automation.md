@@ -62,7 +62,7 @@ shell_command:
   govee_sunrise: python3 /config/scripts/govee_scene.py send "<lamp-mac>"
 ```
 
-The lamp gets its IP from the router's DHCP and it can change, so the script finds the lamp by its **MAC address**, in the server's ARP table. Home Assistant polls the lamp every 30 seconds, so the entry is always there. To see the MAC: `ip neigh show <lamp-ip>`.
+The lamp gets its IP from the router's DHCP and it can change, so the script finds the lamp by its **MAC address**, in the server's ARP table. Home Assistant polls the lamp every 30 seconds, so the entry is always there. To see the MAC: `ip neigh show <lamp-ip>` (6 pairs; the longer number that Home Assistant shows as the serial number is the Govee ID, not the MAC).
 
 Changing the brightness keeps the animation running; changing the colour stops it. That is why the script only ever touches the brightness.
 
@@ -216,4 +216,4 @@ If the lamp doesn't turn on, **Traces** (at the top of the automation) shows whi
 
 ## Next step
 
-The next automations of [Step 8](README.md#automations): the smart plugs (monitor and living room) and the NFC tags.
+The next automations of [Step 8](README.md#automations): the [living room ambient light](living_room_light_automation.md) and the [NFC tags](nfc_tags_automation.md).

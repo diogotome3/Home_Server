@@ -3,10 +3,13 @@
 
 The Home Assistant integration only offers the scenes stored in the lamp's
 firmware. Other scenes are animations that the Govee app uploads to the lamp.
-This script downloads one of them once and then sends it locally.
+This script downloads them once and then sends them locally.
 
-  govee_scene.py fetch H6022 Sunrise     download the scene (internet, once)
-  govee_scene.py send LAMP [N]           play it (LAN only), N = variant
+  govee_scene.py fetch H6022 Sunrise     save the scenes with this name
+  govee_scene.py fetch H6022 ""          save every scene of the model
+  govee_scene.py list                    show the saved scenes
+  govee_scene.py send LAMP [SCENE]       play one (LAN only), by name or
+                                         number (default: the first saved)
 
 LAMP is the lamp's MAC address (aa:bb:cc:dd:ee:ff) or its IP. The MAC keeps
 working when the router gives the lamp another IP.
@@ -72,6 +75,23 @@ def encode(code: int, param: bytes) -> list[bytes]:
     return frames
 
 
+def saved() -> list[dict]:
+    return json.loads(SCENE_FILE.read_text()) if SCENE_FILE.exists() else []
+
+
+def show() -> None:
+    for number, scene in enumerate(saved(), 1):
+        print(number, scene["name"])
+
+
+def pick(wanted: str) -> dict:
+    """Saved scene with this number or name."""
+    for number, scene in enumerate(saved(), 1):
+        if wanted == str(number) or wanted.lower() == scene["name"].lower():
+            return scene
+    sys.exit(f"Scene {wanted!r} is not saved")
+
+
 def fetch(sku: str, name: str) -> None:
     request = urllib.request.Request(LIBRARY + sku, headers=HEADERS)
     with urllib.request.urlopen(request, timeout=20) as response:
@@ -85,16 +105,17 @@ def fetch(sku: str, name: str) -> None:
                 if not effect.get("sceneCode"):
                     continue
                 found.append({
-                    "name": f"{scene['sceneName']} {effect.get('scenceName') or ''}".strip(),
+                    "name": " ".join(f"{scene['sceneName']} {effect.get('scenceName') or ''}".split()),
                     "code": effect["sceneCode"],
                     "param": base64.b64encode(adapt(
                         sku, base64.b64decode(effect.get("scenceParam") or ""))).decode(),
                 })
     if not found:
         sys.exit(f"No scene called {name!r} for {sku}")
-    SCENE_FILE.write_text(json.dumps(found, indent=2))
-    for number, scene in enumerate(found, 1):
-        print(number, scene["name"])
+    # Keep the scenes already saved, in the same order; replace repeated names.
+    scenes = {scene["name"]: scene for scene in saved() + found}
+    SCENE_FILE.write_text(json.dumps(list(scenes.values()), indent=2))
+    show()
 
 
 def addresses(lamp: str) -> list[str]:
@@ -112,8 +133,8 @@ def addresses(lamp: str) -> list[str]:
     return found
 
 
-def send(lamp: str, number: int) -> None:
-    scene = json.loads(SCENE_FILE.read_text())[number - 1]
+def send(lamp: str, wanted: str) -> None:
+    scene = pick(wanted)
     frames = encode(scene["code"], base64.b64decode(scene["param"]))
     message = {"msg": {"cmd": "ptReal", "data": {
         "command": [base64.b64encode(f).decode() for f in frames]}}}
@@ -126,7 +147,9 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if len(args) == 3 and args[0] == "fetch":
         fetch(args[1], args[2])
+    elif args == ["list"]:
+        show()
     elif len(args) in (2, 3) and args[0] == "send":
-        send(args[1], int(args[2]) if len(args) == 3 else 1)
+        send(args[1], args[2] if len(args) == 3 else "1")
     else:
         sys.exit(__doc__)

@@ -2,7 +2,7 @@
 # Weekly homelab audit: sends a Discord alert if something is not as expected.
 WEBHOOK="$(cat /root/.discord-webhook)"
 USER_NAME="$(getent passwd 1000 | cut -d: -f1)"   # your user (UID 1000)
-EXPECTED_CONTAINERS="adguardhome uptime-kuma zabbix-db zabbix-server zabbix-web"                  # add new services here
+EXPECTED_CONTAINERS="adguardhome uptime-kuma zabbix-db zabbix-server zabbix-web homeassistant"                  # add new services here
 problems=()
 
 # 1. User in the docker group

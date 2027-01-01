@@ -36,26 +36,37 @@ Home Assistant listens on all interfaces, so **`ufw` is what protects it**. With
 | Ping (ICMP) | Phone | `binary_sensor.phone_home`; tells if I am at home |
 | Mobile App | Phone | `sensor.phone_next_alarm`; only Google Clock in the allow list |
 | Shelly | 2 × Plug M Gen3 | Added by IP, with user `admin` and password |
+| Command line | Hisense TV | `binary_sensor.tv_sala`; on if TCP port `36669` answers |
 
 ## Files in this folder
 
 | File | What it does |
 | --- | --- |
 | `compose.yml` | The container |
-| `govee_scene.py` | Plays a scene of the Govee app (such as Sunrise) on the lamp over the LAN |
+| `govee_scene.py` | Plays scenes of the Govee app (such as Sunrise or Ocean) on the lamp over the LAN |
 
-`govee_scene.py` is called from `configuration.yaml`:
+## Added to `configuration.yaml`
 
 ```yaml
 shell_command:
   govee_sunrise: python3 /config/scripts/govee_scene.py send "<lamp-mac>"
+  govee_scene: python3 /config/scripts/govee_scene.py send "<lamp-mac>" "{{ scene }}"
+
+command_line:
+  - binary_sensor:
+      name: TV sala
+      unique_id: tv_sala
+      command: "nc -z -w 2 <tv-ip> 36669 && echo ON || echo OFF"
+      scan_interval: 30
 ```
 
 ## Automations
 
 They live in Home Assistant, not in Git. Each one is explained in Step 8, with its YAML:
 
-- [Sunrise before the alarm](../../Step8/sunrise.md)
+- [Sunrise before the alarm](../../Step8/sunrise_automation.md)
+- [Living room ambient light with the TV](../../Step8/living_room_light_automation.md)
+- [NFC tags on the desk and the bedside table](../../Step8/nfc_tags_automation.md)
 
 ## Common tasks
 
@@ -86,8 +97,9 @@ Install or update the lamp script:
 ```bash
 sudo mkdir -p /srv/homeassistant/scripts
 sudo cp govee_scene.py /srv/homeassistant/scripts/
-docker exec homeassistant python3 /config/scripts/govee_scene.py fetch H6022 Sunrise    # once, needs internet
-docker exec homeassistant python3 /config/scripts/govee_scene.py send <lamp-mac>        # test
+docker exec homeassistant python3 /config/scripts/govee_scene.py fetch H6022 Sunrise    # once per scene, needs internet
+docker exec homeassistant python3 /config/scripts/govee_scene.py list                   # saved scenes
+docker exec homeassistant python3 /config/scripts/govee_scene.py send <lamp-mac> Ocean  # test
 ```
 
 ## Troubleshooting
@@ -97,11 +109,14 @@ docker exec homeassistant python3 /config/scripts/govee_scene.py send <lamp-mac>
 | `curl -I` returns `405` | Home Assistant is running, it just doesn't accept that type of request | None needed |
 | The phone app doesn't open on one of the Wi-Fi networks | That network isn't in the app's home list, so HTTP is blocked | Add both Wi-Fi names; turn on the phone's location |
 | Lamp not found | *LAN Control* off, or UDP 4002 blocked | Check the Govee app and `ufw status`; `sudo tcpdump -ni enp5s0 udp port 4002` |
-| The lamp turns on without the animation | The script doesn't find the lamp | Run the `send` command above and read the error |
-| The alarm sensor shows the wrong time | Another app registers its own alarms | See [Problems found](../../Step8/sunrise.md#problems-found-and-how-they-were-fixed) |
+| The lamp turns on without the animation | The script doesn't find the lamp, or the address isn't a MAC (6 pairs) | Run the `send` command above and read the error; `ip neigh show <lamp-ip>` gives the MAC |
+| `tv_sala` is always `on` | The TV stays on the network in standby | Turn off Fast Start and the Wake on LAN / Wi-Fi options; wait 5 minutes |
+| The alarm sensor shows the wrong time | Another app registers its own alarms | See [Problems found](../../Step8/sunrise_automation.md#problems-found-and-how-they-were-fixed) |
 | "Failed to connect" when adding a discovered Shelly plug | It was discovered before its IP was changed | Add it by hand with the new IP, port 80 |
 | `Unknown entity` in an automation | The ID in the YAML doesn't exist | Copy it from Developer tools → States |
 
 ## Backup
+
+**Automatic backups** are on (Settings → System → Backups): daily, 7 copies, encrypted, in `/srv/homeassistant/backups`. The encryption key is in the password manager: without it, the backups can't be restored. They are on the same disk, so I also keep a copy on the PC until Step 9 sends them off the server.
 
 Back up `/srv/homeassistant` (part of the Step 9 backup script). It contains accounts and access tokens (`.storage`), so it never goes into Git.
